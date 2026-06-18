@@ -1,0 +1,5 @@
+external/panoptic-sdk/
+node_modules/
+dist/
+.env
+.env.local
