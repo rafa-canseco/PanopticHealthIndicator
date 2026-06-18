@@ -25,5 +25,5 @@ for (const risk of snapshot.risks) {
 console.log('\nSummary')
 console.log(snapshot.summary)
 if (snapshot.source === 'fixture') {
-  console.log('\nTip: set ETHEREUM_RPC_URL to read live Ethereum mainnet data.')
+  console.log('\nTip: the public RPC failed. Set ETHEREUM_RPC_URL to use your own Ethereum RPC.')
 }

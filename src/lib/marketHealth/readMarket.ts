@@ -2,7 +2,7 @@ import { getPool } from '@panoptic-eng/sdk/v2'
 import { createPublicClient, formatUnits, http } from 'viem'
 import { mainnet } from 'viem/chains'
 
-import { SPCXX_MARKET } from './config'
+import { DEFAULT_PUBLIC_ETHEREUM_RPC_URL, SPCXX_MARKET } from './config'
 import { getFixtureMarketData } from './fixture'
 import type { MarketHealthSnapshot, RawMarketData } from './types'
 import { scoreMarketHealth } from './scoreHealth'
@@ -32,8 +32,7 @@ function estimateTvlUsd(raw: {
 export async function readSpcxxRawMarketData(
   params: ReadMarketHealthParams = {},
 ): Promise<RawMarketData> {
-  const rpcUrl = params.rpcUrl
-  if (!rpcUrl) return getFixtureMarketData()
+  const rpcUrl = params.rpcUrl ?? DEFAULT_PUBLIC_ETHEREUM_RPC_URL
 
   const client = createPublicClient({
     chain: mainnet,
@@ -76,6 +75,9 @@ export async function readSpcxxRawMarketData(
 export async function readSpcxxMarketHealth(
   params: ReadMarketHealthParams = {},
 ): Promise<MarketHealthSnapshot> {
-  const raw = await readSpcxxRawMarketData(params)
+  const raw = await readSpcxxRawMarketData(params).catch((error: unknown) => {
+    console.warn('Live Panoptic market read failed; falling back to fixture data.', error)
+    return getFixtureMarketData()
+  })
   return scoreMarketHealth(raw)
 }

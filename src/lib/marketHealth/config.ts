@@ -1,6 +1,7 @@
 import type { Address } from 'viem'
 
 export const ETHEREUM_CHAIN_ID = 1n
+export const DEFAULT_PUBLIC_ETHEREUM_RPC_URL = 'https://ethereum-rpc.publicnode.com'
 
 export const SPCXX_MARKET = {
   name: 'wSPCXx / USDC',
