@@ -117,6 +117,7 @@ export function scoreMarketHealth(raw: RawMarketData): MarketHealthSnapshot {
           ? 'Some market conditions deserve monitoring before treating APY as durable yield.'
           : 'Multiple stress signals are present; operators should inspect liquidity, utilization, and safety state.',
     metrics: [
+      { label: 'wSPCXx price', value: formatUsd(raw.currentPriceUsd), detail: 'USDC per wSPCXx' },
       { label: 'Market TVL', value: formatUsd(raw.marketTvlUsd), detail: 'Pool-side estimate' },
       { label: 'wSPCXx APY', value: formatPct(raw.token0DepositApyPct), detail: 'Deposit supply rate' },
       { label: 'USDC APY', value: formatPct(raw.token1DepositApyPct), detail: 'Deposit supply rate' },
